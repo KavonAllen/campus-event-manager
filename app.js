@@ -1,4 +1,3 @@
-
 const express = require('express');
 const mongoose = require('mongoose');
 require('dotenv').config();
@@ -15,13 +14,8 @@ const PORT = process.env.PORT || 3000;
 app.use(requestLogger);
 app.use(express.json());
 
-// Test route
-app.get('/', (req, res) => {
-    res.json({
-        message: 'Welcome to the Campus Event Manager API!',
-        status: 'Server is running successfully'
-    });
-});
+// Serve frontend files from the public folder
+app.use(express.static('public'));
 
 // Event routes
 app.use('/api/events', eventRoutes);

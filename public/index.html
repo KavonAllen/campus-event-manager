@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Event Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <h1>Campus Event Manager</h1>
+            <p>Manage and organize campus events</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Login Section -->
+        <section id="login-section" class="panel">
+            <h2>Admin Login</h2>
+            <p>Log in to manage campus events.</p>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Log In</button>
+                <p id="login-message" class="message"></p>
+            </form>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" hidden>
+
+            <div class="dashboard-heading">
+                <div>
+                    <h2>Event Dashboard</h2>
+                    <p>View and manage your campus events.</p>
+                </div>
+
+                <button id="logout-button" class="secondary-button">
+                    Log Out
+                </button>
+            </div>
+
+            <!-- Add or Edit Event -->
+            <section class="panel">
+                <h2 id="form-heading">Add New Event</h2>
+
+                <form id="event-form">
+
+                    <input type="hidden" id="event-id">
+
+                    <div class="form-group">
+                        <label for="title">Event Title</label>
+                        <input
+                            type="text"
+                            id="title"
+                            placeholder="Enter event title"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea
+                            id="description"
+                            placeholder="Describe the event"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input
+                            type="text"
+                            id="location"
+                            placeholder="Enter event location"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Event Date</label>
+                        <input
+                            type="date"
+                            id="date"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="organizer">Organizer</label>
+                        <input
+                            type="text"
+                            id="organizer"
+                            placeholder="Enter organizer name"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" id="submit-button">
+                        Add Event
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancel-button"
+                        class="secondary-button"
+                        hidden
+                    >
+                        Cancel Edit
+                    </button>
+
+                    <p id="event-message" class="message"></p>
+                </form>
+            </section>
+
+            <!-- Stored Events -->
+            <section class="panel">
+                <div class="events-heading">
+                    <div>
+                        <h2>Stored Events</h2>
+                        <p>Events retrieved from the database.</p>
+                    </div>
+
+                    <button id="refresh-button" class="secondary-button">
+                        Refresh Events
+                    </button>
+                </div>
+
+                <div id="event-list">
+                    <p>Loading events...</p>
+                </div>
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Campus Event Manager | Week 6 Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
