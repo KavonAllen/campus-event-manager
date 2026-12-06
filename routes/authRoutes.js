@@ -5,12 +5,56 @@ const User = require('../models/User');
 
 const router = express.Router();
 
+/**
+ * @swagger
+ * tags:
+ *   name: Authentication
+ *   description: User registration and login
+ */
+
+/**
+ * @swagger
+ * /api/auth/register:
+ *   post:
+ *     summary: Register a new user
+ *     tags: [Authentication]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - username
+ *               - email
+ *               - password
+ *             properties:
+ *               username:
+ *                 type: string
+ *                 example: testuser
+ *               email:
+ *                 type: string
+ *                 example: test@example.com
+ *               password:
+ *                 type: string
+ *                 minLength: 8
+ *                 example: password123
+ *     responses:
+ *       201:
+ *         description: User registered successfully
+ *       400:
+ *         description: Missing or invalid registration information
+ *       409:
+ *         description: Username or email is already registered
+ *       500:
+ *         description: Server error
+ */
+
 // POST: Register a new user
 router.post('/register', async (req, res, next) => {
     try {
         const { username, email, password } = req.body;
 
-        // Validate required fields
         if (
             typeof username !== 'string' || !username.trim() ||
             typeof email !== 'string' || !email.trim() ||
@@ -22,7 +66,6 @@ router.post('/register', async (req, res, next) => {
             });
         }
 
-        // Check whether the email or username is already registered
         const existingUser = await User.findOne({
             $or: [
                 { email: email.trim().toLowerCase() },
@@ -37,7 +80,6 @@ router.post('/register', async (req, res, next) => {
             });
         }
 
-        // Create the user (password is hashed by the User model)
         const user = await User.create({
             username: username.trim(),
             email: email.trim().toLowerCase(),
@@ -58,6 +100,39 @@ router.post('/register', async (req, res, next) => {
         next(error);
     }
 });
+
+/**
+ * @swagger
+ * /api/auth/login:
+ *   post:
+ *     summary: Log in an existing user
+ *     tags: [Authentication]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *               - password
+ *             properties:
+ *               email:
+ *                 type: string
+ *                 example: test@example.com
+ *               password:
+ *                 type: string
+ *                 example: password123
+ *     responses:
+ *       200:
+ *         description: Login successful; returns an authentication token
+ *       400:
+ *         description: Missing or invalid login information
+ *       401:
+ *         description: Invalid email or password
+ *       500:
+ *         description: Authentication service configuration error
+ */
 
 // POST: Log in an existing user
 router.post('/login', async (req, res, next) => {
@@ -92,7 +167,6 @@ router.post('/login', async (req, res, next) => {
             });
         }
 
-        // Create a signed authentication token
         const token = jwt.sign(
             {
                 id: user._id,

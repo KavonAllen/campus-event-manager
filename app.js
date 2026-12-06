@@ -1,6 +1,8 @@
 const express = require('express');
-const mongoose = require('mongoose');
-require('dotenv').config();
+const path = require('path');
+
+const swaggerUi = require('swagger-ui-express');
+const swaggerJsdoc = require('swagger-jsdoc');
 
 const requestLogger = require('./middleware/requestLogger');
 const errorHandler = require('./middleware/errorHandler');
@@ -8,20 +10,41 @@ const eventRoutes = require('./routes/eventRoutes');
 const authRoutes = require('./routes/authRoutes');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+
+// Swagger API documentation configuration
+const swaggerOptions = {
+    definition: {
+        openapi: '3.0.0',
+        info: {
+            title: 'Campus Event Manager API',
+            version: '1.0.0',
+            description: 'API documentation for the Campus Event Manager application'
+        },
+        servers: [
+            {
+                url: 'http://localhost:3000',
+                description: 'Local development server'
+            }
+        ]
+    },
+    apis: ['./routes/*.js']
+};
+
+const swaggerDocs = swaggerJsdoc(swaggerOptions);
 
 // Application middleware
 app.use(requestLogger);
 app.use(express.json());
 
-// Serve frontend files from the public folder
-app.use(express.static('public'));
+// Serve frontend files
+app.use(express.static(path.join(__dirname, 'public')));
 
-// Event routes
+// API routes
 app.use('/api/events', eventRoutes);
-
-// Authentication routes
 app.use('/api/auth', authRoutes);
+
+// Swagger documentation route
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs));
 
 // Handle unknown routes
 app.use((req, res) => {
@@ -34,15 +57,4 @@ app.use((req, res) => {
 // Centralized error handling
 app.use(errorHandler);
 
-// Connect to MongoDB and start the server
-mongoose.connect(process.env.MONGODB_URI)
-    .then(() => {
-        console.log('Connected to MongoDB Atlas successfully!');
-
-        app.listen(PORT, () => {
-            console.log(`Campus Event Manager server running at http://localhost:${PORT}`);
-        });
-    })
-    .catch((error) => {
-        console.error('MongoDB connection failed:', error.message);
-    });
+module.exports = app;
